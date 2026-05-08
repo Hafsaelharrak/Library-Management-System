@@ -1,0 +1,294 @@
+@charset "UTF-8";
+
+/* =========================================
+   1. FONTS & THE VINTAGE BELLE PALETTE
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    /* --- The Demure Palette --- */
+    --primary: #4A3C31;        /* Espresso / Classic Brown */
+    --primary-hover: #6B5749;  /* Lighter soft brown */
+    --accent-gold: #D4AF37;    /* Classic Gilded Gold */
+    --bg-color: #FDFBF7;       /* Soft Parchment Beige */
+    --card-bg: #FFFFFF;        /* Clean White */
+    --text-main: #3E3229;      /* Gentle dark brown for readability */
+    --text-light: #7A6F66;     /* Soft faded brown */
+
+    /* --- The Calm Pink & Muted Status Colors --- */
+    --calm-pink: #F7EAE8;      /* Very subtle dusty rose for backgrounds */
+    --danger: #C58C8C;         /* Muted pink-red for delete buttons/unpaid */
+    --success: #8A9A86;        /* Sage green for paid/available */
+
+    /* --- Typography --- */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* =========================================
+   2. BODY, TEXTURE & THE FRAME
+   ========================================= */
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 40px;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* --- The Double Gilded Frame --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.4); /* Faint gold */
+    pointer-events: none;
+    z-index: 999;
+}
+body::after {
+    content: "";
+    position: fixed;
+    top: 22px; left: 22px; right: 22px; bottom: 22px;
+    border: 1px solid rgba(74, 60, 49, 0.1); /* Faint brown */
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* =========================================
+   3. NAVIGATION BAR
+   ========================================= */
+.navbar {
+    background-color: transparent;
+    padding: 1rem 0;
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px double var(--accent-gold);
+}
+
+.navbar h1 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 2.2rem;
+    letter-spacing: 1.5px;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.navbar h1 i {
+    color: var(--accent-gold);
+    margin-right: 10px;
+    font-size: 1.8rem;
+}
+
+.nav-links span, .nav-links a {
+    color: var(--text-light) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85em !important;
+    font-weight: 400;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-gold) !important;
+}
+
+/* =========================================
+   4. CONTAINER & CARDS
+   ========================================= */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    color: var(--primary) !important;
+    font-size: 2.2rem !important;
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+/* --- The Demure Cards --- */
+.card {
+    background: var(--card-bg);
+    border-radius: 4px;
+    padding: 40px 35px;
+    margin-bottom: 30px;
+    border: 1px solid #EFEBE4;
+    transition: all 0.4s ease;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.1); /* Soft gold glow */
+    border: 1px solid var(--accent-gold);
+}
+
+.card h3 {
+    font-family: var(--font-heading);
+    color: var(--primary) !important;
+    font-size: 1.6rem;
+    margin-top: 10px;
+    font-weight: 400;
+}
+
+/* The Hint of Calm Pink for Penalty Cards */
+.penalty-card {
+    background-color: var(--calm-pink);
+    border: 1px solid rgba(197, 140, 140, 0.2);
+}
+.penalty-card:hover {
+    border: 1px solid var(--danger);
+    box-shadow: 0 12px 30px rgba(197, 140, 140, 0.15);
+}
+
+/* --- Icons --- */
+.gold-icon {
+    color: var(--accent-gold);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* =========================================
+   5. FORMS & INPUTS
+   ========================================= */
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 400;
+    color: var(--primary);
+    font-family: var(--font-heading);
+    letter-spacing: 0.5px;
+    font-size: 1.1em;
+    font-style: italic;
+    text-align: left;
+}
+
+form select, form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #EAE3D9;
+    background-color: #FCFAf8;
+    font-family: var(--font-body);
+    color: var(--text-main);
+    transition: border-color 0.3s;
+}
+
+form input:focus, form select:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+}
+
+/* =========================================
+   6. BUTTONS
+   ========================================= */
+button, .btn {
+    padding: 10px 24px;
+    border: 1px solid var(--accent-gold);
+    background-color: transparent;
+    color: var(--primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.4s;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.75rem !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-gold);
+    color: #fff;
+}
+
+.btn-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+.btn-danger:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn-sm { padding: 8px 16px; font-size: 0.7em !important; }
+
+/* =========================================
+   7. TABLES & BADGES
+   ========================================= */
+.table-card {
+    text-align: left;
+    padding: 30px;
+}
+.table-card:hover {
+    transform: none !important;
+    border: 1px solid #EFEBE4;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: transparent;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #EFEBE4;
+}
+
+th {
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 1px double var(--accent-gold);
+    font-style: italic;
+    font-size: 1.1em;
+}
+
+/* Badges */
+.badge {
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-size: 0.65em;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.badge-paid { background-color: var(--success); }
+.badge-unpaid { background-color: var(--danger); }
+.badge-type {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--accent-gold);
+}
+
+/* --- Layout Utilities --- */
+.header-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
